@@ -1,0 +1,11 @@
+﻿@model BookManager.Models.Category
+
+<h2>Xóa thể loại</h2>
+<p>Bạn có chắc muốn xóa thể loại <strong>@Model.Name</strong> không?</p>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
