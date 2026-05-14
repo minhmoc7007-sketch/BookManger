@@ -1,0 +1,81 @@
+﻿@model IEnumerable<BookManager.Models.Book>
+
+<h2>Danh sách sách</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">+ Thêm sách</a>
+
+<!-- Form tìm kiếm & lọc -->
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row g-2">
+        <!-- Tìm theo tên -->
+        <div class="col-md-3">
+            <input type="text" name="searchName" value="@ViewBag.SearchName"
+                   class="form-control" placeholder="Tìm tên sách..." />
+        </div>
+
+        <!-- Lọc theo thể loại -->
+        <div class="col-md-2">
+            <select name="categoryId" class="form-select" asp-items="ViewBag.Categories">
+                <option value="">-- Tất cả thể loại --</option>
+            </select>
+        </div>
+
+        <!-- Lọc theo giá -->
+        <div class="col-md-2">
+            <input type="number" name="minPrice" value="@ViewBag.MinPrice"
+                   class="form-control" placeholder="Giá từ..." />
+        </div>
+        <div class="col-md-2">
+            <input type="number" name="maxPrice" value="@ViewBag.MaxPrice"
+                   class="form-control" placeholder="Giá đến..." />
+        </div>
+
+        <!-- Nút tìm và reset -->
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <a asp-action="Index" class="btn btn-secondary">Xóa lọc</a>
+        </div>
+    </div>
+</form>
+
+<!-- Hiển thị số kết quả -->
+<p class="text-muted">Tìm thấy <strong>@Model.Count()</strong> sách</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Thể loại</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" style="width:60px; height:80px; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Chưa có ảnh</span>
+                    }
+                </td>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.Price.ToString("N0") VNĐ</td>
+                <td>@item.Quantity</td>
+                <td>@item.Category?.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
